@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fund Mandate | Kepler Lava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+  <section style="padding-top:28px">
+    <div class="eyebrow">Portfolio · Southern Cross Capital case · Finance Industry Project 2 · Aug–Nov 2026</div>
+    <h1>Multi-asset fund mandate</h1>
+    <p class="lede">An income-oriented, moderate-risk mandate over five years or more. The back test beat the benchmark by six points a year. We then checked it against the mandate, not just the return, and three risk limits were breached.</p>
+  </section>
+  <div class="kpis">
+    <div class="kpi"><b>10.70%</b><span>Return a year, against a 4.67% benchmark</span></div>
+    <div class="kpi"><b>0.62</b><span>Sharpe ratio, against 0.19</span></div>
+    <div class="kpi"><b>19.34%</b><span>Maximum drawdown, against a 15% target</span></div>
+    <div class="kpi"><b>7.06%</b><span>Tracking error, against 1–2%</span></div>
+  </div>
+  <div class="cols">
+    <div class="panel"><h3>Strategic asset allocation</h3><div id="saa"></div></div>
+    <div class="panel"><h3>Result against the mandate</h3>
+      <table><thead><tr><th>Measure</th><th>Target</th><th>Result</th><th></th></tr></thead><tbody>
+      <tr><td>Return p.a.</td><td>Beat benchmark</td><td>10.70%</td><td><span class="chip ok">Met</span></td></tr>
+      <tr><td>Sharpe ratio</td><td>Beat 0.19</td><td>0.62</td><td><span class="chip ok">Met</span></td></tr>
+      <tr><td>Volatility</td><td>8–10%</td><td>~12%</td><td><span class="chip near">Over</span></td></tr>
+      <tr><td>Max drawdown</td><td>15% (hard 20%)</td><td>19.34%</td><td><span class="chip near">Over</span></td></tr>
+      <tr><td>Beta</td><td>0.60</td><td>0.68</td><td><span class="chip no">Breach</span></td></tr>
+      <tr><td>Tracking error</td><td>1–2%</td><td>7.06%</td><td><span class="chip no">Breach</span></td></tr>
+      </tbody></table></div>
+  </div>
+
+  <h2>Protective put calculator</h2>
+  <p>A put caps the drawdown that the back test breached. This prices a put on the equity sleeve with Black-Scholes and shows what it costs the return.</p>
+  <div class="cols">
+    <div class="panel">
+      <div class="ctrl"><label for="k">Strike, % of spot <span id="kV"></span></label><input id="k" type="range" min="80" max="100" step="1" value="90"></div>
+      <div class="ctrl"><label for="vol">Implied volatility <span id="volV"></span></label><input id="vol" type="range" min="10" max="40" step="1" value="18"></div>
+      <div class="ctrl"><label for="t">Term <span id="tV"></span></label><input id="t" type="range" min="1" max="24" step="1" value="12"></div>
+      <div class="ctrl"><label for="r">Risk-free rate <span id="rV"></span></label><input id="r" type="range" min="0" max="6" step="0.05" value="4.35"></div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap"><div><h3>Put premium</h3><div class="out" id="prem">–</div></div><div><h3>Drag on fund return</h3><div class="out" id="drag">–</div></div></div>
+      <p class="small muted" id="putTxt"></p>
+    </div>
+    <div class="panel"><h3>Equity sleeve payoff at expiry, % of spot</h3><div id="payoff"></div></div>
+  </div>
+
+  <h2 id="banks">Australian major banks · market weight</h2>
+  <p>Covered CBA, Westpac, ANZ and NAB with the cash rate at 4.35% after three hikes. Rates rose but margins didn't: deposit pricing moved almost one for one with loans, so Westpac's NIM fell 6bp to 1.89% while NAB's rose 3bp to 1.81%. Sector ROE of 10.7% sits only just above a 9–10% cost of equity, against 12–15% before 2018. The banks are 24–28% of the ASX 200, so the call was market weight with stated triggers to change it.</p>
+  <div class="cols">
+    <div class="panel">
+      <h3>Justified price to book · (ROE − g) / (r − g)</h3>
+      <div class="ctrl"><label for="roe">Sector ROE <span id="roeV"></span></label><input id="roe" type="range" min="8" max="15" step="0.1" value="10.7"></div>
+      <div class="ctrl"><label for="coe">Cost of equity <span id="coeV"></span></label><input id="coe" type="range" min="8" max="11" step="0.1" value="9.5"></div>
+      <div class="ctrl"><label for="gg">Long-run growth <span id="ggV"></span></label><input id="gg" type="range" min="1" max="4" step="0.1" value="3"></div>
+      <div class="out" id="pb">–</div>
+      <p class="small muted">A textbook check on the memo's logic: when ROE barely clears the cost of equity, the banks deserve little premium to book value.</p>
+    </div>
+    <div class="panel"><h3>Return on equity vs cost of equity, %</h3><div id="roeBars"></div></div>
+  </div>
+</main>
+<div id="foot"></div>
+<script>
+const $=id=>document.getElementById(id);
+$("saa").innerHTML=svgBars([{l:"Equities",v:65},{l:"Bonds",v:15},{l:"Private credit",v:10},{l:"Commodities",v:7.5},{l:"Cash",v:2.5}],{max:70,fmt:v=>v+"%"});
+const N=x=>{const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+function put(S,K,r,v,T){const d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*Math.sqrt(T)),d2=d1-v*Math.sqrt(T);return K*Math.exp(-r*T)*N(-d2)-S*N(-d1)}
+function updPut(){const K=+$("k").value,v=+$("vol").value/100,m=+$("t").value,r=+$("r").value/100,T=m/12;
+  $("kV").textContent=K+"%";$("volV").textContent=Math.round(v*100)+"%";$("tV").textContent=m+" months";$("rV").textContent=(r*100).toFixed(2)+"%";
+  const p=put(100,K,r,v,T),drag=p*0.65/T;$("prem").textContent=p.toFixed(2)+"%";$("drag").textContent="−"+drag.toFixed(2)+"% p.a.";
+  $("putTxt").textContent=`Premium as a % of the equity sleeve. The fund drag scales it by the 65% equity weight and annualises it. The floor is a ${(100-K)}% fall before costs.`;
+  const pts=[];for(let s=60;s<=140;s+=5)pts.push([s,Math.max(s,K)-p]);
+  $("payoff").innerHTML=svgLine(pts,{yMin:60,yMax:140,xTicks:[60,80,100,120,140],xLabel:"Equity index at expiry, % of today",yFmt:v=>v.toFixed(0),hlines:[{v:K-p,l:"Floor "+(K-p).toFixed(1)}]});}
+["k","vol","t","r"].forEach(k=>$(k).addEventListener("input",updPut));updPut();
+function updPB(){const roe=+$("roe").value,r=+$("coe").value,g=+$("gg").value;$("roeV").textContent=roe.toFixed(1)+"%";$("coeV").textContent=r.toFixed(1)+"%";$("ggV").textContent=g.toFixed(1)+"%";
+  $("pb").textContent=(r<=g)?"n/a":((roe-g)/(r-g)).toFixed(2)+"x book";
+  $("roeBars").innerHTML=svgBars([{l:"Sector ROE, this case",v:roe,c:roe>r?"good":"bad"},{l:"Cost of equity",v:r,c:"warn"},{l:"Pre-2018 ROE (top)",v:15}],{max:16,fmt:v=>v.toFixed(1)+"%"});}
+["roe","coe","gg"].forEach(k=>$(k).addEventListener("input",updPB));updPB();
+</script>
+</body>
+</html>

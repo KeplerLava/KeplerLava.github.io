@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Independent Models | Kepler Lava</title>
+<meta name="description" content="Four valuation models rebuilt from filings, running live in the browser: Amcor, Honeywell, NEXTDC and Transurban.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+<script src="assets/models/amc.js"></script>
+<script src="assets/models/hon.js"></script>
+<script src="assets/models/nxt.js"></script>
+<script src="assets/models/tcl.js"></script>
+<style>
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mhead a{font:500 13px/1 var(--mono)}
+.kpis.m{margin:14px 0 16px}
+.kpi b .pill{font-size:15px;vertical-align:4px}
+.ctrl select{font:500 13px/1.2 var(--mono);padding:6px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px;width:100%}
+.ctrl .chk{justify-content:flex-start;gap:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.tagline{font:500 12px/1.4 var(--mono);color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+  <section style="padding-top:28px">
+    <div class="eyebrow">Self-directed · rebuilt from filings · Nov 2026</div>
+    <h1>Independent valuation models</h1>
+    <p class="lede">Four Excel models rebuilt from company filings and LSEG data: about 37,000 live formulas, 530 inputs each tagged to its source, and 150 automated checks. Before publication, each model was reviewed by a senior analyst and audited, and had to score at least 98 out of 100 on both.</p>
+    <p class="small">Each model below is a line-by-line port of its workbook, so every number recalculates in your browser as you move a control. Each port matches its workbook to better than one part in a trillion across at least 14 test cases. When the daily price update is newer than a model's valuation date, the model reruns at the latest close.</p>
+    <p class="small muted" id="stamp"></p>
+  </section>
+
+  <!-- ============================== AMCOR -->
+  <h2 id="amcor">Amcor and Berry Global · merger look-back and valuation</h2>
+  <div class="mhead"><span class="tagline">NYSE: AMCR · DCF from 30 Sep 2026 plus EV/EBITDA comps · review scores 98 and 99</span><a href="models/Amcor_Berry_Merger.xlsx" download>Download the Excel model</a></div>
+  <div class="kpis m" id="amcK"></div>
+  <div class="cols">
+    <div class="panel">
+      <p class="small">Nineteen months after the Berry deal closed, synergies are on track: US$285m in FY26 against a US$260m plan. The balance sheet is not. Leverage was 3.76x at Sep 2026 against a promised sub-3.0x, and FY26 free cash flow missed even the cut guidance. Almost all of the upside sits in the DCF, and the gap there is the discount rate. The published value averages two LSEG peer panels: the can makers Ball and Crown, and a broader closures, dispensing and rigid packaging panel (Silgan, AptarGroup, Sonoco).</p>
+      <div class="ctrl"><label for="amcSyn">Share of the remaining synergies delivered <span id="amcSynV"></span></label><input id="amcSyn" type="range" min="0.5" max="1.3" step="0.05" value="1"></div>
+      <div class="ctrl"><label for="amcG">Organic EBIT growth a year <span id="amcGV"></span></label><input id="amcG" type="range" min="0" max="0.06" step="0.0025" value="0.03"></div>
+      <div class="ctrl"><label for="amcM">Peer multiple adjustment <span id="amcMV"></span></label><input id="amcM" type="range" min="-0.2" max="0.2" step="0.01" value="0"></div>
+      <div class="ctrl"><label for="amcRf">Risk-free rate <span id="amcRfV"></span></label><input id="amcRf" type="range" min="0.03" max="0.055" step="0.0005" value="0.041"></div>
+      <div class="ctrl"><label for="amcTV">Terminal value</label><select id="amcTV"><option value="1">Exit at the Ball / Crown multiple (base)</option><option value="2">Gordon growth at 2%</option></select></div>
+      <div class="ctrl"><label for="amcPanel">Peer panel for the target</label><select id="amcPanel"><option value="pub">Published: average of both panels</option><option value="bc">Ball / Crown only</option><option value="wide">Wider panel only (Silgan, AptarGroup, Sonoco)</option></select></div>
+      <div class="actions"><button data-sc="bear">Bear case</button><button data-sc="base">Base case</button><button data-sc="bull">Bull case</button></div>
+      <p class="small" id="amcTxt"></p>
+    </div>
+    <div class="panel">
+      <h3>Value per share, US$</h3><div id="amcFF"></div>
+      <h3 style="margin-top:18px">Leverage: net debt / (LTM EBITDA + SBC)</h3><div id="amcLev"></div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div class="panel scroll"><h3>Promise against delivery</h3><table id="amcLB"></table></div>
+    <div class="panel scroll"><h3>DCF value per share, US$</h3><table class="grid-sens" id="amcGrid"></table><p class="small muted" id="amcGridNote"></p></div>
+  </div>
+
+  <!-- ============================== HONEYWELL -->
+  <h2 id="honeywell">Honeywell after the separations · segment sum of the parts</h2>
+  <div class="mhead"><span class="tagline">NASDAQ: HON · segment SOTP with a DCF cross-check · review scores 98.5 and 99</span><a href="models/Honeywell_SOTP.xlsx" download>Download the Excel model</a></div>
+  <div class="kpis m" id="honK"></div>
+  <div class="cols">
+    <div class="panel">
+      <p class="small">After the Aerospace and Solstice separations, Honeywell is three automation businesses plus a stake of about 47% in Quantinuum. Each segment is valued at its closest LSEG peers on the H2 FY26 run-rate. The price implies a multiple inside the peer range, so there is no clear conglomerate discount. The peer multiple moves the value far more than the Quantinuum stake does.</p>
+      <div class="ctrl"><label for="honM">Peer multiple adjustment <span id="honMV"></span></label><input id="honM" type="range" min="-0.2" max="0.2" step="0.01" value="0"></div>
+      <div class="ctrl"><label for="honQ">Quantinuum share price, US$ <span id="honQV"></span></label><input id="honQ" type="range" min="10" max="70" step="0.01" value="34.02"></div>
+      <div class="ctrl"><label for="honQD">Holding discount on the stake <span id="honQDV"></span></label><input id="honQD" type="range" min="0" max="0.4" step="0.05" value="0"></div>
+      <div class="ctrl"><label for="honG">DCF perpetual growth <span id="honGV"></span></label><input id="honG" type="range" min="0.015" max="0.04" step="0.0025" value="0.03"></div>
+      <div class="ctrl"><label for="honB">Beta</label><select id="honB"><option value="1">Peer asset betas, re-levered (base)</option><option value="2">Honeywell raw beta</option><option value="3">Honeywell Blume-adjusted beta</option></select></div>
+      <div class="ctrl"><label class="chk"><input id="honL" type="checkbox"> Add long-term receivables and other investments</label></div>
+      <p class="small" id="honTxt"></p>
+    </div>
+    <div class="panel"><h3>Value per share, US$</h3><div id="honFF"></div><h3 style="margin-top:18px">Enterprise value by part, US$bn</h3><div id="honSeg"></div></div>
+  </div>
+
+  <!-- ============================== NEXTDC -->
+  <h2 id="nextdc">NEXTDC · capacity build-out DCF</h2>
+  <div class="mhead"><span class="tagline">ASX: NXT · build-out DCF, comps and precedents · review scores 98.5 and 99</span><a href="models/NEXTDC_Buildout_Valuation.xlsx" download>Download the Excel model</a></div>
+  <div class="kpis m" id="nxtK"></div>
+  <div class="cols">
+    <div class="panel">
+      <p class="small">NEXTDC has contracted 740MW, four times what it bills today. Building that book takes about A$7.6bn of development capex over FY27 to FY30, so free cash flow stays negative until the new capacity starts billing. Holding net debt to 7.0x EBITDA needs about A$2.5bn of new equity. The rating turns on the exit multiple: the price implies 19.1x, against 18.0x in the model.</p>
+      <div class="ctrl"><label for="nxtX">Exit EV/EBITDA multiple, FY2035 <span id="nxtXV"></span></label><input id="nxtX" type="range" min="12" max="26" step="0.25" value="18"></div>
+      <div class="ctrl"><label for="nxtY">Yield on cost of new capacity <span id="nxtYV"></span></label><input id="nxtY" type="range" min="0.07" max="0.13" step="0.0025" value="0.1"></div>
+      <div class="ctrl"><label for="nxtRf">Risk-free rate <span id="nxtRfV"></span></label><input id="nxtRf" type="range" min="0.035" max="0.06" step="0.0005" value="0.048"></div>
+      <div class="ctrl"><label class="chk"><input id="nxtH" type="checkbox"> Treat Hybrid A as equity instead of debt</label></div>
+      <p class="small" id="nxtTxt"></p>
+    </div>
+    <div class="panel"><h3>12-month target by exit multiple, A$</h3><div id="nxtChart"></div><h3 style="margin-top:18px">Free cash flow, A$m</h3><div id="nxtFCF"></div></div>
+  </div>
+
+  <!-- ============================== TRANSURBAN -->
+  <h2 id="transurban">Transurban · concession-by-concession DCF</h2>
+  <div class="mhead"><span class="tagline">ASX: TCL · 19 concessions, each to the end of its term · review scores 98 and 99</span><a href="models/TCL_Concession_DCF.xlsx" download>Download the Excel model</a></div>
+  <div class="kpis m" id="tclK"></div>
+  <div class="cols">
+    <div class="panel">
+      <p class="small">Each toll road is valued to the end of its own concession. At the model's discount rate the contracted concessions are worth well under half the price. Most of the price is therefore value the contracts do not yet provide: renewals, extensions and new projects. The strongest counter-argument is the lower discount rate that private buyers paid for WestConnex.</p>
+      <div class="ctrl"><label for="tclS">Scenario (CPI, traffic and extension odds move together)</label><select id="tclS"><option value="1">Bear</option><option value="2" selected>Base</option><option value="3">Bull</option></select></div>
+      <div class="ctrl"><label for="tclE">Extension on every eligible road, years <span id="tclEV"></span></label><input id="tclE" type="range" min="0" max="30" step="5" value="0"></div>
+      <div class="ctrl"><label for="tclRf">Risk-free rate <span id="tclRfV"></span></label><input id="tclRf" type="range" min="0.035" max="0.06" step="0.0005" value="0.048"></div>
+      <p class="small" id="tclTxt"></p>
+    </div>
+    <div class="panel"><h3>Contracted value per security by discount rate, A$</h3><div id="tclChart"></div></div>
+  </div>
+  <p class="small muted" style="margin-top:20px">Every model uses the same rating rule. BUY means the 12-month target (for Transurban, the model value) is more than 15% above the price, and SELL means it is more than 15% below. HOLD covers everything in between. Not investment advice.</p>
+</main>
+<div id="foot"></div>
+<script>
+const $ = id => document.getElementById(id);
+const m2 = (v, c) => v == null || !isFinite(v) ? "–" : c + v.toFixed(2);
+const pc = (v, d = 1) => v == null || !isFinite(v) ? "–" : (v * 100).toFixed(d) + "%";
+const sp = v => (v > 0 ? "+" : "") + pc(v, 1), xx = v => v.toFixed(1) + "x";
+const kp = (b, s) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`;
+const bind = (id, fmt, fn) => { const el = $(id), lab = $(id + "V"); const u = () => { if (lab) lab.textContent = fmt(+el.value); fn(); }; el.addEventListener("input", u); return u; };
+function livePrice(Q, key, model) {
+  const q = Q[key];
+  return q && !q.stale && q.date > model.Val_Date ? { px: q.price, note: "latest close, " + q.date } : { px: model.Price, note: "price at the model date, " + model.Val_Date };
+}
+function ff(rows, cur, price) {
+  const max = Math.max(...rows.map(r => r.v), price) * 1.15;
+  return svgBars(rows, { max, L: 190, fmt: v => cur + v.toFixed(2), gate: { v: price, l: "Price " + cur + price.toFixed(2) } });
+}
+const rate = (up, band) => up > band ? "BUY" : up < -band ? "SELL" : "HOLD";
+(async () => {
+  const P = await loadPrices(), Q = P.quotes || {};
+  $("stamp").innerHTML = stamp(P);
+
+  // ---------------- Amcor
+  const AI = AMCModel.AMC_INPUTS, aP = livePrice(Q, "AMCR", AI);
+  const SC = { bear: [0.8, 0.015, -0.1, 0.015], base: [1, 0.03, 0, 0.025], bull: [1.15, 0.045, 0.1, 0.035] };
+  let gSales = AI.G_Sales;
+  function amc() {
+    const tvm = +$("amcTV").value;
+    const r = AMCModel.run({ Price: aP.px, Syn_Delivery: +$("amcSyn").value, G_EBIT: +$("amcG").value, G_Sales: gSales, Mult_Adj: +$("amcM").value, Rf: +$("amcRf").value, TV_Method: tvm });
+    const pan = $("amcPanel").value, tp = pan === "pub" ? r.tp : pan === "bc" ? r.tp1 : r.widetp, up = tp / r.price - 1;
+    const pname = { pub: "published (both panels)", bc: "Ball / Crown only", wide: "wider panel only" }[pan];
+    $("amcK").innerHTML = kp(m2(tp, "US$"), "12-month target, " + pname) + kp(pill(rate(up, AI.Rating_Band)), sp(up) + " against US$" + r.price.toFixed(2) + " (" + aP.note + ")") +
+      kp(m2(r.dcf, "US$"), "DCF value today") + kp(pc(r.wacc, 2) + " / " + pc(r.iw, 1), "WACC in the model / WACC the price implies");
+    $("amcFF").innerHTML = ff([{ l: "DCF", v: r.dcf, c: "navy" }, { l: "EV/EBITDA comps", v: r.cev }, { l: "Ball / Crown blend", v: r.blend }, { l: "Wider-panel blend", v: r.wideb, c: "warn" }, { l: "Published value", v: r.pub, c: "gold" }], "US$", r.price);
+    const lv = r.f.lv.slice(1), lab = r.PER.slice(1);
+    $("amcLev").innerHTML = svgLine(lv.map((v, i) => [i, v]), { pad: 56, yMin: 1.5, yMax: 4, xTicks: [0, 1, 2, 3, 4, 5, 6], xFmt: t => lab[t], yFmt: v => v.toFixed(1) + "x", hlines: [{ v: 3, l: "Promised < 3.0x", c: "bad" }], dots: [{ x: 2, y: lv[2], l: lv[2].toFixed(2) + "x at Dec 2027", c: "navy" }] });
+    const L = r.lb, row = (a, b, c, d) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td><td class="num">${d}</td></tr>`;
+    const dx = v => (v >= 0 ? "+" : "") + v.toFixed(2) + "x";
+    $("amcLB").innerHTML = `<thead><tr><th>Measure</th><th class="num">Promise or plan</th><th class="num">Delivered or model</th><th class="num">Gap</th></tr></thead><tbody>` +
+      row("Year-1 synergies, US$m", L.y1syn[0].toFixed(0), L.y1syn[1].toFixed(0), sp(L.y1syn[1] / L.y1syn[0] - 1)) +
+      row("Leverage after the first full year", "&lt; " + L.lev1[0].toFixed(1) + "x", L.lev1[1].toFixed(2) + "x", dx(L.lev1[1] - L.lev1[0])) +
+      row("FY26 free cash flow vs the cut guidance, US$m", L.fcf1[0].toFixed(0), L.fcf1[1].toFixed(0), sp(L.fcf1[1] / L.fcf1[0] - 1)) +
+      row("Transition-period EPS guidance, US$", L.tpeps[0].toFixed(2), L.tpeps[1].toFixed(2), sp(L.tpeps[1] / L.tpeps[0] - 1)) +
+      row("Year-1 EPS accretion vs standalone", "", sp(L.acc1), "") +
+      row("Year-3 (CY2028) EPS accretion vs standalone", "&gt; " + pc(AI.Acc_Promise, 0), sp(L.acc3), ((L.acc3 - AI.Acc_Promise) * 100).toFixed(1) + " pts") +
+      row("Leverage at Dec 2027", "~" + L.lev27[0].toFixed(1) + "x", L.lev27[1].toFixed(2) + "x", dx(L.lev27[1] - L.lev27[0])) + "</tbody>";
+    const g = r.grid();
+    $("amcGrid").innerHTML = `<tr><td></td>${g.cols.map(c => `<td><b>${tvm === 1 ? c.toFixed(2) + "x" : pc(c)}</b></td>`).join("")}</tr>` +
+      g.rows.map((w, i) => `<tr><td><b>${pc(w, 2)}</b></td>${g.cells[i].map((v, j) => `<td class="${i === 2 && j === 2 ? "hot" : ""}">${v == null ? "n/m" : v.toFixed(2)}</td>`).join("")}</tr>`).join("");
+    $("amcGridNote").textContent = (tvm === 1 ? "Columns step the exit multiple by 1x around the peer average" : "Columns step perpetual growth by 0.5%") + "; rows step WACC by 0.5%. The outlined cell is the current setting.";
+    $("amcTxt").innerHTML = `On Ball / Crown alone the blend is US$${r.blend.toFixed(2)}, a target of US$${r.tp1.toFixed(2)} (${r.rating1}). The wider panel gives US$${r.widetp.toFixed(2)}. The price implies an exit multiple of ${xx(r.ixm)}, against ${xx(r.mpeer)} for the peers. CY2028 EPS is US$${r.f.eps[4].toFixed(2)}.`;
+  }
+  const uA = [bind("amcSyn", v => pc(v, 0), amc), bind("amcG", v => pc(v, 2), amc), bind("amcM", v => (v > 0 ? "+" : "") + pc(v, 0), amc), bind("amcRf", v => pc(v, 2), amc)];
+  ["amcTV", "amcPanel"].forEach(id => $(id).addEventListener("change", amc));
+  document.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => { const s = SC[b.dataset.sc]; $("amcSyn").value = s[0]; $("amcG").value = s[1]; $("amcM").value = s[2]; gSales = s[3]; uA.forEach(u => u()); });
+  uA.forEach(u => u());
+
+  // ---------------- Honeywell
+  const HI = HONModel.HON_INPUTS, hP = livePrice(Q, "HON", HI);
+  $("honQ").value = HI.QNT_Price;
+  function hon() {
+    const r = HONModel.run({ Price: hP.px, Mult_Adj: +$("honM").value, QNT_Price: +$("honQ").value, QNT_Disc: +$("honQD").value, TV_g: +$("honG").value, Beta_Method: +$("honB").value, Incl_LTR: $("honL").checked ? 1 : 0 });
+    $("honK").innerHTML = kp(m2(r.tp, "US$"), "12-month target (sum of the parts US$" + r.sotp.toFixed(2) + " today)") + kp(pill(r.rating), sp(r.tpup) + " against US$" + r.price.toFixed(2) + " (" + hP.note + ")") +
+      kp(xx(r.mult) + " / " + xx(r.imx), "Peer multiple / multiple the price implies") + kp(m2(r.dcf, "US$"), "DCF cross-check at a " + pc(r.wacc, 1) + " WACC");
+    $("honFF").innerHTML = ff([{ l: "Sum of the parts today", v: r.sotp, c: "navy" }, { l: "12-month target", v: r.tp, c: "gold" }, { l: "DCF cross-check", v: r.dcf }, { l: "Wider peer panel", v: r.widev, c: "warn" }], "US$", r.price);
+    $("honSeg").innerHTML = svgBars([{ l: "Building Automation", v: r.rows.BA.ev / 1000 }, { l: "Process Automation", v: r.rows.PAT.ev / 1000 }, { l: "Industrial Automation", v: r.rows.IA.ev / 1000 }, { l: "Quantinuum, after tax", v: r.qnet / 1000, c: "gold" }], { max: 50, L: 190, fmt: v => "US$" + v.toFixed(1) + "bn" });
+    $("honTxt").innerHTML = `Operating EV is US$${(r.opEV / 1000).toFixed(1)}bn at ${xx(r.mult)} NTM EBITDA, and Quantinuum adds US$${r.qps.toFixed(2)} a share after tax. The DCF equals the sum of the parts at a ${pc(r.pwacc, 2)} WACC, and the price implies ${pc(r.ig, 1)} perpetual growth.`;
+  }
+  [bind("honM", v => (v > 0 ? "+" : "") + pc(v, 0), hon), bind("honQ", v => v.toFixed(2), hon), bind("honQD", v => pc(v, 0), hon), bind("honG", v => pc(v, 2), hon)].forEach(u => u());
+  ["honB", "honL"].forEach(id => $(id).addEventListener("change", hon));
+
+  // ---------------- NEXTDC
+  const NI = NXTModel.NXT_INPUTS, nP = livePrice(Q, "NXT", NI);
+  function nxt() {
+    const o = { Price: nP.px, TV_Mult: +$("nxtX").value, YoC: +$("nxtY").value, Rf: +$("nxtRf").value, Hyb_Treat: $("nxtH").checked ? 2 : 1 }, r = NXTModel.run(o);
+    $("nxtK").innerHTML = kp(m2(r.tp12, "A$"), "12-month target (DCF A$" + r.vps.toFixed(2) + " today)") + kp(pill(r.rating), sp(r.tpup) + " against A$" + r.p.Price.toFixed(2) + " (" + nP.note + ")") +
+      kp(xx(o.TV_Mult) + " / " + xx(r.mimp), "Exit multiple / multiple the price implies") + kp(pc(r.wacc, 1) + " / " + pc(r.iw, 1), "WACC / WACC the price implies");
+    const pts = []; for (let x = 12; x <= 26.001; x += 0.5) pts.push([x, NXTModel.run(Object.assign({}, o, { TV_Mult: x })).tp12]);
+    $("nxtChart").innerHTML = svgLine(pts, { pad: 56, xTicks: [12, 14, 16, 18, 20, 22, 24, 26], xFmt: t => t + "x", yFmt: v => v.toFixed(0), xLabel: "Exit multiple", hlines: [{ v: r.p.Price, l: "Price A$" + r.p.Price.toFixed(2) }], dots: [{ x: o.TV_Mult, y: r.tp12, l: "A$" + r.tp12.toFixed(2), c: "navy" }] });
+    const fy = r.yr.slice(1, 12), fc = r.fcf.slice(1, 12);
+    $("nxtFCF").innerHTML = svgLine(fy.map((y, i) => [y, fc[i]]), { pad: 56, xTicks: fy.filter((y, i) => i % 2 === 0), xFmt: t => "FY" + String(t).slice(2), yFmt: v => (v < 0 ? "-" : "") + (Math.abs(v) / 1000).toFixed(1) + "bn", hlines: [{ v: 0, l: "", c: "muted" }] });
+    $("nxtTxt").innerHTML = `The build schedule needs about A$${(r.eqNeed / 1000).toFixed(1)}bn of new equity (${pc(r.dilution, 0)} dilution), and net debt peaks at ${xx(r.peakNDx)} EBITDA before the new capacity bills.`;
+  }
+  [bind("nxtX", xx, nxt), bind("nxtY", v => pc(v, 2), nxt), bind("nxtRf", v => pc(v, 2), nxt)].forEach(u => u());
+  $("nxtH").addEventListener("change", nxt);
+
+  // ---------------- Transurban
+  const TI = TCLModel.TCL_INPUTS, tP = livePrice(Q, "TCL", TI);
+  function tcl() {
+    const r = TCLModel.run({ Price: tP.px, Scenario: +$("tclS").value, Ext_Yrs: +$("tclE").value, Rf: +$("tclRf").value });
+    $("tclK").innerHTML = kp(m2(r.vm, "A$"), "Model value: contracted A$" + r.vc.toFixed(2) + " plus the extension option") + kp(pill(r.rating), sp(r.up) + " against A$" + r.p.Price.toFixed(2) + " (" + tP.note + ")") +
+      kp(pc(r.wacc, 2) + " / " + pc(r.iw, 2), "Discount rate / rate the price implies") + kp(m2(r.vmDeal, "A$"), "Value at the WestConnex deal rate (" + pc(r.dealEquiv, 1) + ")");
+    const pts = []; for (let w = 0.035; w <= 0.08001; w += 0.0025) pts.push([w * 100, r.valueAt(w)]);
+    const dots = [{ x: r.wacc * 100, y: r.vc, l: "A$" + r.vc.toFixed(2), c: "navy" }];
+    if (r.iw > 0.035 && r.iw < 0.08) dots.push({ x: r.iw * 100, y: r.p.Price, l: pc(r.iw, 2) + " implied" });
+    $("tclChart").innerHTML = svgLine(pts, { pad: 56, xTicks: [3.5, 4.5, 5.5, 6.5, 7.5], xFmt: t => t + "%", yFmt: v => v.toFixed(0), xLabel: "Discount rate", hlines: [{ v: r.p.Price, l: "Price A$" + r.p.Price.toFixed(2) }], dots });
+    const ext = r.extNeeded(r.p.Price);
+    $("tclTxt").innerHTML = `About A$${(r.p.Price - r.vc).toFixed(2)} (${pc(1 - r.vc / r.p.Price, 0)}) of the price is value the contracts do not yet provide. To reach the price at the model's rate, every eligible road would need ${ext == null ? "more than 30 years" : "about " + ext.toFixed(0) + " years"} of extension.`;
+  }
+  [bind("tclE", v => v.toFixed(0), tcl), bind("tclRf", v => pc(v, 2), tcl)].forEach(u => u());
+  $("tclS").addEventListener("change", tcl);
+
+  if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

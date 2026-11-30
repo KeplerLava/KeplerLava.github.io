@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kepler Lava | Equity Research and Valuation</title>
+<meta name="description" content="Live equity research, valuation and credit work by Kepler Lava, Master of Finance candidate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+  <section style="padding-top:28px">
+    <div class="eyebrow">Equity research · Valuation · Credit</div>
+    <h1>Kepler Lava</h1>
+    <p class="lede">Master of Finance candidate at Adelaide University and CFA Level I candidate (May 2027). This site holds my valuation, credit and portfolio work. The models run in your browser, and prices update after every market close, so each call is tested against the market every day.</p>
+    <p class="small muted">MFin, Adelaide University (Jul 2027) · BBA, University of Madras, First Class · <a href="https://linkedin.com/in/keplerl" target="_blank" rel="noopener">linkedin.com/in/keplerl</a></p>
+  </section>
+
+  <section class="kpis" aria-label="At a glance">
+    <div class="kpi"><b>10</b><span>valuation, credit and portfolio projects</span></div>
+    <div class="kpi"><b>US$15bn</b><span>largest transaction modelled (Amcor and Berry Global)</span></div>
+    <div class="kpi"><b>A$32.3bn</b><span>debt platform stress tested (Charter Hall)</span></div>
+    <div class="kpi"><b>6,300+</b><span>formulas across the two group models I audited and rebuilt</span></div>
+  </section>
+
+  <h2>Live coverage</h2>
+  <p class="small muted" id="stamp"></p>
+  <div class="panel scroll">
+    <table id="coverage">
+      <thead><tr><th>Company</th><th>Original call</th><th class="num">Value or target</th><th class="num">Latest close</th><th class="num">Expected return now</th><th>Live signal</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted">Live signal applies a ±15% rule to today's price: for the group models, the Charter Hall rule on expected total return; for the self-directed models, the 12-month target (Transurban: model value) against the price. For Sonic, the team chose HOLD over the DCF's Buy signal, and the original call stays as published.</p>
+
+  <h2>Projects</h2>
+  <div class="cards">
+    <a class="card" href="charter-hall.html"><div class="row"><span class="eyebrow">Equity research · Group</span><span class="pill SELL">SELL</span></div><h4>Charter Hall Group</h4><span class="muted small">SOTP, reverse DCF, scenarios, crisis update and a refinancing-risk memo. Interactive sensitivity and live implied cost of equity.</span></a>
+    <a class="card" href="metcash.html"><div class="row"><span class="eyebrow">Credit · Group</span><span class="pill APPROVE">APPROVE</span></div><h4>Metcash A$500m facility</h4><span class="muted small">Adjusted leverage of 2.38x against 0.96x reported. Stress test the facility against EBITDA shocks and the Ritchies put.</span></a>
+    <a class="card" href="sonic.html"><div class="row"><span class="eyebrow">Equity research · Group</span><span class="pill HOLD">HOLD</span></div><h4>Sonic Healthcare</h4><span class="muted small">FCFE and FCFF DCFs against relative value. Why 89–94% terminal value led to HOLD over Buy.</span></a>
+    <a class="card" href="fund.html"><div class="row"><span class="eyebrow">Portfolio · Group</span><span class="pill INFO">10.70% p.a.</span></div><h4>Multi-asset fund mandate</h4><span class="muted small">Back test against a 4.67% benchmark, plus the mandate scorecard and the Australian major banks memo.</span></a>
+    <a class="card self" href="independent.html"><div class="row"><span class="eyebrow">Self-directed</span><span class="pill INFO">4 live models</span></div><h4>Independent valuation models</h4><span class="muted small">Amcor merger look-back, Honeywell SOTP, NEXTDC build-out DCF and Transurban concession DCF. Rebuilt from filings, reviewed and audited at 98/100 or better, and fully interactive.</span></a>
+  </div>
+</main>
+<div id="foot"></div>
+<script>
+(async () => {
+  const prices = await loadPrices();
+  document.getElementById("stamp").innerHTML = stamp(prices);
+  const tb = document.querySelector("#coverage tbody");
+  tb.innerHTML = COVERAGE.map(c => {
+    const q = prices.quotes[c.key], v = liveView(c, q);
+    return `<tr><td><a href="${c.page}">${c.name}</a><div class="small muted">${c.ticker} · ${c.kind}</div></td>
+      <td>${pill(c.original.call === "INFO" ? null : c.original.call)}<div class="small muted">${c.original.date}</div></td>
+      <td class="num">${c.live ? money(c.live.value, c.cur) : "–"}<div class="small muted">${c.live ? c.live.label : c.original.label}</div></td>
+      <td class="num">${v.price != null ? money(v.price, c.cur) : "–"}<div class="small muted">${v.date ? v.date + (v.stale ? " (not yet refreshed)" : "") : "awaiting update"}</div></td>
+      <td class="num">${pct(v.tr)}</td><td>${v.sig ? pill(v.sig) : "–"}</td></tr>`;
+  }).join("");
+})();
+</script>
+</body>
+</html>

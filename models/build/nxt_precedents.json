@@ -1,0 +1,12 @@
+[
+ {"target": "AirTrunk", "acquirer": "Blackstone and CPP Investments", "date": "Sep 2024", "ev": 24.0, "mult": null, "basis": "not disclosed", "mw": 800, "inc": 0,
+  "src": "A$. Valued 'at A$24 billion ... including debt and capital expenditure for committed projects' (Bloomberg, via Data Center Knowledge, 5 Sep 2024); 'more than 800MW of capacity committed' (RBC Capital Markets case study, Jul 2025). No EBITDA multiple in the sources read (a 22x figure on multiples.vc could not be verified, so it is not used). Used on EV per committed MW, which includes committed capex."},
+ {"target": "CoreSite", "acquirer": "American Tower", "date": "Nov 2021", "ev": 10.1, "mult": 29.4, "basis": "run-rate (Q3 2021 x4)", "mw": null, "inc": 1,
+  "src": "US$. Total consideration ~US$10.1bn incl. debt; Q3 2021 annualised Adjusted EBITDA US$343m (American Tower 8-K Ex. 99.1, 15 Nov 2021). Multiple = 10,100 / 343, derived. Priced at a 10-year US Treasury yield near 1.5%: zero-rate pricing that today's rates would not support."},
+ {"target": "CyrusOne", "acquirer": "KKR and GIP", "date": "Nov 2021", "ev": 15.0, "mult": null, "basis": "not disclosed", "mw": null, "inc": 0,
+  "src": "US$. ~US$15bn incl. assumed debt, US$90.50 a share, 25% premium to the unaffected price (Business Wire, 15 Nov 2021). EBITDA multiple not stated in the release: excluded."},
+ {"target": "Switch", "acquirer": "DigitalBridge and IFM", "date": "May 2022", "ev": 11.0, "mult": null, "basis": "not disclosed", "mw": null, "inc": 0,
+  "src": "US$. ~US$11bn incl. debt repayment, US$34.25 a share (DigitalBridge completion release, 6 Dec 2022). Multiple not stated: excluded."},
+ {"target": "Aligned Data Centers", "acquirer": "AIP, MGX and GIP (BlackRock)", "date": "Oct 2025", "ev": 40.0, "mult": null, "basis": "not disclosed", "mw": null, "inc": 0,
+  "src": "US$. ~US$40bn EV (multiples.vc, unverified). EBITDA not disclosed. Shows the scale of AI-driven capacity pricing; excluded."}
+]

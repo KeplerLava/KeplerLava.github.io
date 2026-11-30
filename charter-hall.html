@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Charter Hall Group | Kepler Lava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+  <section style="padding-top:28px">
+    <div class="eyebrow">ASX: CHC · Equity research · Finance Industry Project 1 · 5-person team</div>
+    <h1>Charter Hall Group</h1>
+    <p class="lede">We initiated with a SELL on Australia's largest diversified property funds manager (A$94.3bn FUM). The operations were strong: FY26 operating EPS rose 26.8% to 103.2c. The price was the problem. At A$18.36 it assumed a level of risk the business has never shown.</p>
+  </section>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>Original call · 13 Oct 2026</h3>
+      <div class="row" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill SELL">SELL</span><span class="out">A$14.75</span></div>
+      <p class="small muted">12-month target against A$18.36, a −16.8% expected total return. On 10 Nov 2026 a crisis update cut the target to A$13.95.</p>
+    </div>
+    <div class="panel">
+      <h3>Live signal</h3>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span id="livePill"></span><span class="out" id="liveTR">–</span></div>
+      <p class="small muted" id="liveTxt"></p>
+    </div>
+  </div>
+
+  <h2>Valuation</h2>
+  <div class="kpis">
+    <div class="kpi"><b>A$10.33</b><span>Sum of the parts (50% weight)</span></div>
+    <div class="kpi"><b>A$16.91</b><span>Peer forward P/E (50% weight)</span></div>
+    <div class="kpi"><b>A$11.05–16.60</b><span>Bear to bull scenarios</span></div>
+    <div class="kpi"><b>14.3%</b><span>CAPM cost of equity, Blume beta 1.64</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>Sum-of-the-parts sensitivity · move the inputs</h3>
+      <div class="ctrl"><label for="re">Cost of equity <span id="reV"></span></label><input id="re" type="range" min="8" max="16" step="0.1" value="14.3"></div>
+      <div class="ctrl"><label for="g">Terminal growth <span id="gV"></span></label><input id="g" type="range" min="2" max="4" step="0.1" value="3"></div>
+      <div class="out" id="sotp">–</div>
+      <p class="small muted" id="sotpTxt"></p>
+      <div class="scroll"><table class="grid-sens" id="sens"></table></div>
+      <p class="small muted">The grid is the model's own sensitivity table. The headline figure interpolates between its cells.</p>
+    </div>
+    <div class="panel">
+      <h3>Reverse DCF · what the price implies</h3>
+      <div id="rdcf"></div>
+      <p class="small" id="rdcfTxt"></p>
+      <p class="small muted">The curve shows the SOTP value at each required return. Where the market price crosses it, that is the cost of equity investors are accepting. At the valuation date it was 7.0%, an implied beta of 0.31, against a measured 1.64.</p>
+    </div>
+  </div>
+
+  <h2>Why SELL</h2>
+  <div class="cols3">
+    <div class="panel"><h3>1 · Risk is mispriced</h3><p class="small">CHC's own five-year beta against the All Ordinaries is 1.96 (LSEG 1.93). Even the Blume-adjusted 1.64 gives a 14.3% cost of equity. The price needs about 7%.</p></div>
+    <div class="panel"><h3>2 · Earnings are cyclical</h3><p class="small">58% of FY26 segment EBITDA came from co-investment and development returns. Transaction fees rose 40% in a deal cycle 2.8x the size of FY25's.</p></div>
+    <div class="panel"><h3>3 · Rates work against it</h3><p class="small">Across 66 financed funds, the cost of debt rose from 4.5% to 5.1% while hedging fell from 57% to 51% and debt maturity shortened to 3.1 years.</p></div>
+  </div>
+
+  <h2>Refinancing risk memo to the CFO</h2>
+  <p>A$32.3bn of facilities with a 3.3-year average maturity means about A$10bn is refinanced every year, and 38% floats. My earnings-at-risk model found that a 100bp adverse move cuts post-tax operating EPS by 51.4%. The fix: extend maturities to 4.5–5.0 years, add A$7.5bn of 5-year pay-fixed swaps (hedge ratio 62% to 85%) and a A$5bn cap and swaption overlay. That brings the shock to about −19.5% and 95% earnings at risk from ~A$153m to ~A$58m, for A$15–20m a year.</p>
+  <div class="cols">
+    <div class="panel">
+      <h3>Rate shock simulator</h3>
+      <div class="ctrl"><label for="shock">Rate shock <span id="shockV"></span></label><input id="shock" type="range" min="0" max="200" step="10" value="100"></div>
+      <div class="ctrl"><label for="hedge">Hedge ratio <span id="hedgeV"></span></label><input id="hedge" type="range" min="50" max="95" step="1" value="62"></div>
+      <div class="out" id="eps">–</div>
+      <p class="small muted">Change in post-tax operating EPS. This is a linear version of the memo's model, scaled to the unhedged share. The memo's full result with the cap overlay is −19.5% at 85%.</p>
+    </div>
+    <div class="panel"><h3>95% earnings at risk, A$m</h3><div id="ear"></div></div>
+  </div>
+
+  <h2>Crisis update · 10 Nov 2026</h2>
+  <p>In the scenario, a ransomware attack took over ASX clearing and a major bank's core platform, and trading was suspended. CHC was not hit directly, but every part of its business runs through those systems. We cut value by about 8.5%: half from marking peer multiples down with the market, and half from slower transactions, a lower mark on listed stakes and a higher risk premium. The new target is A$13.95. SELL was maintained, and only a reopening price below about A$17.00 would move us to HOLD.</p>
+</main>
+<div id="foot"></div>
+<script>
+const RE=[8,9,10,11,12,13,14,15,16], G=[2,2.5,3,3.5,4];
+const GRID=[[14.58,15.20,15.95,16.87,18.01],[13.33,13.77,14.28,14.88,15.60],[12.40,12.72,13.08,13.50,13.99],[11.67,11.91,12.18,12.49,12.84],[11.09,11.28,11.49,11.72,11.98],[10.62,10.77,10.93,11.11,11.31],[10.22,10.34,10.47,10.62,10.77],[9.89,9.99,10.09,10.21,10.33],[9.60,9.68,9.77,9.86,9.97]];
+const CURVE=[[6,22.65],[6.5,20.26],[7,18.46],[7.5,17.07],[8,15.95],[8.5,15.04],[9,14.28],[9.5,13.63],[10,13.08],[10.5,12.60],[11,12.18],[11.5,11.82],[12,11.49],[12.5,11.19],[13,10.93],[13.5,10.69],[14,10.47],[14.5,10.27],[15,10.09],[15.5,9.93],[16,9.77]];
+const idx=(arr,v)=>{let i=0;while(i<arr.length-2&&v>arr[i+1])i++;return [i,(v-arr[i])/(arr[i+1]-arr[i])]};
+function sotp(re,g){const [i,a]=idx(RE,re),[j,b]=idx(G,g);const q=(r,c)=>GRID[r][c];return (1-a)*(1-b)*q(i,j)+a*(1-b)*q(i+1,j)+(1-a)*b*q(i,j+1)+a*b*q(i+1,j+1)}
+function impliedRe(price){for(let k=0;k<CURVE.length-1;k++){const [r0,v0]=CURVE[k],[r1,v1]=CURVE[k+1];if(price<=v0&&price>=v1)return r0+(v0-price)/(v0-v1)*(r1-r0)}return price>CURVE[0][1]?6:16}
+function drawSens(re,g){const ri=RE.reduce((b,v,k)=>Math.abs(v-re)<Math.abs(RE[b]-re)?k:b,0),gi=G.reduce((b,v,k)=>Math.abs(v-g)<Math.abs(G[b]-g)?k:b,0);
+  document.getElementById("sens").innerHTML=`<tr><td class="muted">re \\ g</td>${G.map(x=>`<td class="muted">${x}%</td>`).join("")}</tr>`+GRID.map((row,r)=>`<tr><td class="muted">${RE[r]}%</td>${row.map((v,c)=>`<td class="${r===ri&&c===gi?"hot":""}">${v.toFixed(2)}</td>`).join("")}</tr>`).join("")}
+function upd(){const re=+reEl.value,g=+gEl.value;document.getElementById("reV").textContent=re.toFixed(1)+"%";document.getElementById("gV").textContent=g.toFixed(1)+"%";
+  const v=sotp(re,g);document.getElementById("sotp").textContent="A$"+v.toFixed(2);document.getElementById("sotpTxt").textContent=`SOTP value per security at a ${re.toFixed(1)}% cost of equity and ${g.toFixed(1)}% terminal growth.`;drawSens(re,g)}
+const reEl=document.getElementById("re"),gEl=document.getElementById("g");reEl.oninput=gEl.oninput=upd;upd();
+function updEaR(){const s=+shock.value,h=+hedge.value/100;document.getElementById("shockV").textContent="+"+s+"bp";document.getElementById("hedgeV").textContent=Math.round(h*100)+"%";
+  const imp=-51.4*(s/100)*(1-h)/0.38;document.getElementById("eps").textContent=imp.toFixed(1)+"%";}
+const shock=document.getElementById("shock"),hedge=document.getElementById("hedge");shock.oninput=hedge.oninput=updEaR;updEaR();
+document.getElementById("ear").innerHTML=svgBars([{l:"Unhedged",v:153,c:"bad"},{l:"With strategy",v:58,c:"good"}],{max:170,fmt:v=>"A$"+v+"m"});
+(async()=>{const prices=await loadPrices();const c=COVERAGE.find(x=>x.key==="CHC"),q=prices.quotes.CHC,v=liveView(c,q);
+  if(v.price!=null){document.getElementById("livePill").innerHTML=pill(v.sig);document.getElementById("liveTR").textContent=pct(v.tr);
+   document.getElementById("liveTxt").innerHTML=`${stamp(prices)}. Close A$${v.price.toFixed(2)} on ${v.date}. Expected total return to the A$13.95 target plus a 52.6c distribution. The signal moves to HOLD above −15%, at a price below about A$${((13.95+0.5261)/0.85).toFixed(2)}.`;
+   const ir=impliedRe(v.price);
+   document.getElementById("rdcf").innerHTML=svgLine(CURVE,{yMin:8,yMax:24,xTicks:[6,8,10,12,14,16],xFmt:t=>t+"%",yFmt:v=>"A$"+v.toFixed(0),xLabel:"Required return (cost of equity)",
+     hlines:[{v:v.price,l:"Latest A$"+v.price.toFixed(2)},{v:18.36,l:"At valuation A$18.36",c:"muted"}],dots:[{x:Math.max(6,Math.min(16,ir)),y:v.price,l:ir.toFixed(1)+"% implied"},{x:14.34,y:10.33,l:"Model 14.3%",c:"navy"}]});
+   document.getElementById("rdcfTxt").innerHTML=`At the latest close the market implies a <strong>${ir<=6?"below 6":ir.toFixed(1)}%</strong> cost of equity, against the model's 14.3%.`;}
+})();
+</script>
+</body>
+</html>

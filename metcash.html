@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Metcash Credit Paper | Kepler Lava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+  <section style="padding-top:28px">
+    <div class="eyebrow">ASX: MTS · Credit · Financial Statement Analysis · 3-person team · Oct 2026</div>
+    <h1>Metcash A$500m term facility</h1>
+    <p class="lede">A credit committee paper on a five-year senior unsecured A$500m facility. Reported leverage was 0.96x. After we adjusted five years of accounts, it was 2.38x, and 2.72x with the off-balance-sheet Ritchies put. We recommended approval with conditions.</p>
+  </section>
+  <div class="kpis">
+    <div class="kpi"><b>0.96x</b><span>Net debt / EBITDA as Metcash reports it</span></div>
+    <div class="kpi"><b>2.38x</b><span>After A$133.2m of adjustments, FY25</span></div>
+    <div class="kpi"><b>8.5x → 3.8x</b><span>Interest cover, on acquisition debt</span></div>
+    <div class="kpi"><b>A$300m + A$200m</b><span>Staged draw, second tranche gated at 2.0x</span></div>
+  </div>
+
+  <h2>Stress test the facility</h2>
+  <div class="cols">
+    <div class="panel">
+      <div class="ctrl"><label for="draw">Facility drawn <span id="drawV"></span></label><input id="draw" type="range" min="0" max="500" step="25" value="500"></div>
+      <div class="ctrl"><label for="shock">EBITDA shock <span id="shockV"></span></label><input id="shock" type="range" min="0" max="200" step="0.1" value="0"></div>
+      <div class="ctrl"><label style="justify-content:flex-start;gap:8px"><input id="put" type="checkbox"> Include the Ritchies put (+A$250m)</label></div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <div><h3>Metcash definition</h3><div class="out" id="m">–</div></div>
+        <div><h3>Bank-adjusted</h3><div class="out" id="c">–</div></div>
+      </div>
+      <p class="small" id="verdict"></p>
+      <p class="small muted">Base FY25: Metcash net bank debt A$577.4m on A$601.5m EBITDA. Bank-adjusted net debt about A$1,721m on A$723.1m EBITDA (leases and minority puts added back). The paper's own downside case was a A$112.2m shock, 15.5% of adjusted EBITDA.</p>
+      <p class="small"><button type="button" id="paper">Load the paper's downside case</button> <button type="button" id="reset">Reset</button></p>
+    </div>
+    <div class="panel"><h3>Leverage, x EBITDA</h3><div id="bars"></div></div>
+  </div>
+
+  <h2>What we found</h2>
+  <div class="cols3">
+    <div class="panel"><h3>Recurring one-offs</h3><p class="small">A$133.2m of costs labelled one-off recurred across FY21–FY25. We treated them as operating costs.</p></div>
+    <div class="panel"><h3>Hidden debt</h3><p class="small">Leases and put options over minority interests sit outside the bank definition. The Ritchies put alone is about A$250m.</p></div>
+    <div class="panel"><h3>Coverage at full draw</h3><p class="small">Interest cover falls from 3.79x to 3.11x and fixed charge cover is 2.58x, with about 22% EBITDA headroom.</p></div>
+  </div>
+  <p class="note">Recommendation: approve as senior unsecured, five years. Draw A$300m first. Release the second A$200m only while pro forma leverage stays below 2.0x.</p>
+</main>
+<div id="foot"></div>
+<script>
+const B={mND:577.4,mE:601.5,cND:1721,cE:723.1};
+const $=id=>document.getElementById(id);
+function upd(){const d=+$("draw").value,s=+$("shock").value,p=$("put").checked?250:0;
+  $("drawV").textContent="A$"+d+"m";$("shockV").textContent="−A$"+s.toFixed(1).replace(/\.0$/,"")+"m ("+(s/B.cE*100).toFixed(1)+"%)";
+  const m=(B.mND+d+p)/(B.mE-s),c=(B.cND+d+p)/(B.cE-s);
+  $("m").textContent=m.toFixed(2)+"x";$("c").textContent=c.toFixed(2)+"x";
+  $("verdict").innerHTML=m<2?`On the Metcash definition leverage stays <strong>below the 2.0x gate</strong>, so the second tranche can be released.`:`Metcash-definition leverage is <strong>above the 2.0x gate</strong>, so the second A$200m tranche stays locked.`;
+  $("bars").innerHTML=svgBars([{l:"Reported FY25",v:0.96,c:"bar"},{l:"Metcash, this case",v:m,c:m<2?"good":"bad"},{l:"Bank-adjusted FY25",v:2.38,c:"warn"},{l:"Bank-adjusted, this case",v:c,c:"bad"}],{max:4.2,fmt:v=>v.toFixed(2)+"x",gate:{v:2,l:"Gate 2.0x"}});}
+["draw","shock","put"].forEach(k=>$(k).addEventListener("input",upd));
+$("paper").onclick=()=>{$("draw").value=500;$("shock").value=112.2;$("put").checked=false;upd()};
+$("reset").onclick=()=>{$("draw").value=500;$("shock").value=0;$("put").checked=false;upd()};
+upd();
+</script>
+</body>
+</html>

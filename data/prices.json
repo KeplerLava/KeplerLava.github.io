@@ -1,0 +1,5 @@
+{"updated": "seed", "quotes": {
+ "CHC": {"price": 22.16, "currency": "AUD", "date": "2026-11-06", "history": [], "stale": true},
+ "SHL": {"price": 20.98, "currency": "AUD", "date": "2026-06-30", "history": [], "stale": true},
+ "TCL": {"price": 13.24, "currency": "AUD", "date": "2026-10-01", "history": [], "stale": true}
+}}

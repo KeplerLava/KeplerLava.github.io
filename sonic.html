@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sonic Healthcare | Kepler Lava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+  <section style="padding-top:28px">
+    <div class="eyebrow">ASX: SHL · Equity research · Equity Valuation and Analysis · 5-person team · Nov 2026</div>
+    <h1>Sonic Healthcare</h1>
+    <p class="lede">Both DCFs said Buy: A$24.63 on free cash flow to equity and A$27.21 on free cash flow to the firm, against A$20.98. But 89–94% of that value sat in the terminal value, and relative value was mixed. We called it HOLD rather than follow the DCF.</p>
+  </section>
+  <div class="cols">
+    <div class="panel"><h3>Original call · 1 Jul 2026</h3><div style="display:flex;gap:12px;align-items:center"><span class="pill HOLD">HOLD</span><span class="out">A$20.98</span></div><p class="small muted">Price at the valuation date. The DCF average is A$25.92.</p></div>
+    <div class="panel"><h3>Live check against the DCF</h3><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span id="livePill"></span><span class="out" id="liveTR">–</span></div><p class="small muted" id="liveTxt"></p></div>
+  </div>
+
+  <h2>Value per share against the price</h2>
+  <div class="panel"><div id="field"></div></div>
+
+  <h2>How much of the value is the terminal value?</h2>
+  <div class="cols">
+    <div class="panel">
+      <div class="ctrl"><label for="tv">Haircut to terminal value <span id="tvV"></span></label><input id="tv" type="range" min="0" max="40" step="1" value="0"></div>
+      <div class="ctrl"><label for="share">Terminal value share of DCF <span id="shareV"></span></label><input id="share" type="range" min="89" max="94" step="1" value="91"></div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap"><div><h3>FCFE</h3><div class="out" id="fe">–</div></div><div><h3>FCFF</h3><div class="out" id="ff">–</div></div></div>
+      <p class="small" id="tvTxt"></p>
+    </div>
+    <div class="panel"><h3>Why the team chose HOLD</h3>
+      <p class="small">With so much of the value in the terminal year, a modest cut to long-run assumptions erases the upside. Move the slider to see where each DCF falls to the price.</p>
+      <p class="small">Relative value pointed both ways: a 22–24% P/E premium to ACL, a cheaper PEG, and ROE of 6.64% below a 7.95% cost of equity.</p>
+      <p class="small muted">The haircut applies the same percentage cut to the terminal value in both models, using the 89–94% share the model reports. It simplifies the full model.</p>
+    </div>
+  </div>
+</main>
+<div id="foot"></div>
+<script>
+const $=id=>document.getElementById(id);
+function upd(){const h=+$("tv").value/100,s=+$("share").value/100;$("tvV").textContent=Math.round(h*100)+"%";$("shareV").textContent=Math.round(s*100)+"%";
+  const fe=24.63*(1-s*h),ff=27.21*(1-s*h);$("fe").textContent="A$"+fe.toFixed(2);$("ff").textContent="A$"+ff.toFixed(2);
+  $("tvTxt").innerHTML=`The FCFE value meets the A$20.98 price at a <strong>${((1-20.98/24.63)/s*100).toFixed(0)}%</strong> cut to terminal value. The FCFF value meets it at ${((1-20.98/27.21)/s*100).toFixed(0)}%.`;}
+["tv","share"].forEach(k=>$(k).addEventListener("input",upd));upd();
+function field(live){const W=560,L=120,H=150,x=v=>L+(v-16)/(30-16)*(W-L-20);const rows=[["FCFE DCF",24.63],["FCFF DCF",27.21],["DCF average",25.92]];
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="DCF values against price">`;for(let t=16;t<=30;t+=2)s+=`<line x1="${x(t)}" x2="${x(t)}" y1="6" y2="${H-36}" stroke="var(--rule)"/><text x="${x(t)}" y="${H-22}" text-anchor="middle">${t}</text>`;
+  rows.forEach((r,i)=>{const y=20+i*32;s+=`<text class="ink" x="${L-10}" y="${y+4}" text-anchor="end">${r[0]}</text><circle cx="${x(r[1])}" cy="${y}" r="7" fill="var(--navy)"/><text x="${x(r[1])+11}" y="${y+4}" class="ink">A$${r[1].toFixed(2)}</text>`});
+  const lines=[[20.98,"At valuation A$20.98","muted","end"]];if(live)lines.push([live,"Latest A$"+live.toFixed(2),"gold","start"]);
+  lines.forEach(([v,l,c,a])=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="6" y2="${H-36}" stroke="var(--${c})" stroke-width="2" stroke-dasharray="4 3"/><text x="${x(v)+(a==="start"?4:-4)}" y="${H-6}" text-anchor="${a}" style="fill:var(--${c})">${l}</text>`});return s+"</svg>"}
+(async()=>{const p=await loadPrices(),c=COVERAGE.find(x=>x.key==="SHL"),q=p.quotes.SHL,v=liveView(c,q);$("field").innerHTML=field(v.price);
+  if(v.price!=null){$("livePill").innerHTML=pill(v.sig);$("liveTR").textContent=pct(v.tr);$("liveTxt").innerHTML=`${stamp(p)}. Close A$${v.price.toFixed(2)} on ${v.date}. Upside to the DCF average, run through the ±15% rule. This is a mechanical check, and the published call stays HOLD.`}})();
+</script>
+</body>
+</html>
