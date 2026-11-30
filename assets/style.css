@@ -68,3 +68,26 @@ input[type=checkbox]{accent-color:var(--navy);width:16px;height:16px}
 .chip{font:600 11px/1 var(--mono);padding:4px 7px;border-radius:3px}.chip.ok{background:var(--good-soft);color:var(--good)}.chip.near{background:var(--warn-soft);color:var(--warn)}.chip.no{background:var(--bad-soft);color:var(--bad)}
 h2[id],section[id]{scroll-margin-top:16px}
 @media (max-width:600px){svg text{font-size:16px}}
+/* v2 depth: navy masthead band, gold rules, accented panels. */
+:root{--band:#132f4c;--band-ink:#f3f6f9;--band-muted:#b9c8d8;--band-gold:#e0b25e;--shadow:0 1px 2px rgba(20,32,43,.06),0 4px 14px rgba(20,32,43,.06)}
+@media (prefers-color-scheme: dark){:root{--band:#0a1826;--band-ink:#eef2f6;--band-muted:#9fb1c3;--band-gold:#e0b25e;--shadow:none}}
+nav.top,main.wrap>section:first-child{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
+nav.top{border-bottom:1px solid rgba(255,255,255,.12)}
+nav.top a{color:var(--band-muted)} nav.top a.home{color:var(--band-ink)} nav.top a:hover{color:var(--band-gold)}
+main.wrap>section:first-child{color:var(--band-ink);padding-bottom:30px;margin-bottom:26px;border-bottom:3px solid var(--band-gold)}
+main.wrap>section:first-child .eyebrow{color:var(--band-gold)}
+main.wrap>section:first-child .lede,main.wrap>section:first-child .muted{color:var(--band-muted)}
+main.wrap>section:first-child a{color:var(--band-gold)}
+main.wrap>section:first-child .panel,main.wrap>section:first-child .card{color:var(--ink)}
+main.wrap>section:first-child .panel a,main.wrap>section:first-child .card a{color:var(--navy)}
+h2{position:relative;padding-top:14px}
+h2::before{content:"";position:absolute;top:0;left:0;width:44px;height:3px;background:var(--gold)}
+.panel{border-top:3px solid var(--navy);box-shadow:var(--shadow)}
+.kpis{box-shadow:var(--shadow);border-top:3px solid var(--navy)}
+.kpi b{color:var(--navy)}
+th{background:var(--navy-soft);color:var(--navy)}
+.card{box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px)}
+.note{background:var(--navy-soft)}
+.pill.SELL{box-shadow:inset 3px 0 0 var(--bad)} .pill.HOLD,.pill.MARKET-WEIGHT{box-shadow:inset 3px 0 0 var(--warn)} .pill.BUY,.pill.APPROVE{box-shadow:inset 3px 0 0 var(--good)}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
