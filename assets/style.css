@@ -68,3 +68,10 @@ input[type=checkbox]{accent-color:var(--navy);width:16px;height:16px}
 .chip{font:600 11px/1 var(--text);padding:4px 7px;border-radius:3px}.chip.ok{background:var(--good-soft);color:var(--good)}.chip.near{background:var(--warn-soft);color:var(--warn)}.chip.no{background:var(--bad-soft);color:var(--bad)}
 h2[id],section[id]{scroll-margin-top:16px}
 @media (max-width:600px){svg text{font-size:16px}}
+/* Charcoal top bar and accents (chosen 3 Dec 2026). */
+:root{--bar-bg:#1f2328;--navy:#1f2328;--navy-soft:#f3f4f6}
+@media (prefers-color-scheme: dark){:root{--bar-bg:#000000;--navy:#e5e7eb;--navy-soft:#1a1f26}}
+nav.top{background:var(--bar-bg);box-shadow:0 0 0 100vmax var(--bar-bg);clip-path:inset(0 -100vmax);border-bottom:0;padding:16px 0}
+nav.top a{color:rgba(255,255,255,.75)} nav.top a:hover,nav.top a.home{color:#fff}
+main.wrap>section:first-child{padding-top:36px!important}
+h2{border-bottom:2px solid var(--navy)}
